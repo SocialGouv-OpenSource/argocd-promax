@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argo CD Pro Max : réglages</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="page">
+    <header class="head">
+      <span class="logo" aria-hidden="true">A+</span>
+      <div>
+        <h1>Argo CD Pro Max</h1>
+        <p class="muted">Réglages enregistrés uniquement dans ce navigateur (<code>chrome.storage.local</code>).</p>
+      </div>
+    </header>
+
+    <form id="form" novalidate>
+      <section class="card">
+        <h2>Instance Argo CD</h2>
+        <label for="argoUrl">URL d'Argo CD <span class="req">(obligatoire)</span></label>
+        <input id="argoUrl" name="argoUrl" type="url" placeholder="https://argocd.example.com" required>
+        <p class="help">L'extension ne s'active que sur ce site. Chrome vous demandera l'autorisation d'y accéder.</p>
+
+        <label for="platformName">Nom affiché de la plateforme</label>
+        <input id="platformName" name="platformName" type="text" placeholder="Production cluster">
+      </section>
+
+      <section class="card">
+        <h2>Logs (Grafana Logs Drilldown)</h2>
+        <p class="help">Facultatif : sans URL, les boutons « Logs » ne sont pas affichés.</p>
+        <label for="exploreUrl">URL « explore » de Logs Drilldown</label>
+        <input id="exploreUrl" type="url" placeholder="https://grafana.example.com/a/grafana-lokiexplore-app/explore">
+        <div class="grid">
+          <div>
+            <label for="datasourceUid">UID de la source Loki</label>
+            <input id="datasourceUid" type="text" placeholder="loki-uid">
+          </div>
+          <div>
+            <label for="namespaceLabel">Label Loki du namespace</label>
+            <input id="namespaceLabel" type="text" placeholder="namespace">
+          </div>
+          <div>
+            <label for="from">Période par défaut</label>
+            <input id="from" type="text" placeholder="now-2d">
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Projets, services et dépôts</h2>
+        <p class="help">
+          JSON facultatif : noms lisibles des services (clé = 1<sup>er</sup> segment du nom d'hôte sans le suffixe
+          <code>-&lt;path&gt;</code>, <code>""</code> = nom d'hôte racine), workloads (logs) et dépôt de code de chaque projet.
+        </p>
+        <textarea id="projects" rows="14" spellcheck="false" placeholder="{}"></textarea>
+        <button type="button" class="btn btn--ghost" id="example">Insérer un exemple</button>
+
+        <label for="gitlabHosts">Instances GitLab auto-hébergées (une par ligne)</label>
+        <textarea id="gitlabHosts" rows="2" spellcheck="false" placeholder="git.example.com"></textarea>
+        <p class="help">Pour générer des liens au format GitLab quand le nom d'hôte ne contient pas « gitlab ».</p>
+      </section>
+
+      <section class="card">
+        <h2>Affichage et sécurité</h2>
+        <label class="check"><input id="forceLightTheme" type="checkbox"> Forcer le thème clair d'Argo CD</label>
+        <label class="check"><input id="blockExternalScripts" type="checkbox"> Bloquer les scripts externes (CSP <code>script-src 'self'</code>)</label>
+        <label class="check"><input id="skinSidebar" type="checkbox"> Habiller la barre latérale d'Argo CD</label>
+        <label class="check"><input id="skinButtons" type="checkbox"> Adoucir les boutons d'Argo CD</label>
+        <label class="check"><input id="skinTree" type="checkbox"> Arbre de ressources en cartes claires</label>
+        <div class="grid">
+          <div>
+            <label for="splashMs">Écran d'accueil (secondes, 0 = désactivé)</label>
+            <input id="splashMs" type="number" min="0" max="10" step="0.5">
+          </div>
+        </div>
+        <label for="hiddenFields">Champs masqués sur les tuiles Argo CD (un par ligne)</label>
+        <textarea id="hiddenFields" rows="4" spellcheck="false"></textarea>
+      </section>
+
+      <section class="card">
+        <h2>Import / export</h2>
+        <p class="help">Toute la configuration en JSON, pour la partager avec votre équipe hors du dépôt public.</p>
+        <div class="row">
+          <button type="button" class="btn btn--ghost" id="export">Copier la configuration</button>
+          <label class="btn btn--ghost" for="importFile">Importer un fichier JSON</label>
+          <input id="importFile" type="file" accept="application/json,.json" hidden>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button type="submit" class="btn btn--primary">Enregistrer</button>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

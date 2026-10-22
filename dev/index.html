@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Banc Argo CD Pro Max</title>
+  <link rel="stylesheet" href="/ext/styles.css">
+  <link rel="stylesheet" href="/ext/console.css">
+  <style>body { margin: 0; background: #20252e; color: #ccc; font-family: sans-serif; }</style>
+</head>
+<body>
+  <div id="app"><p style="padding: 40px">(faux Argo CD en dessous)</p></div>
+  <script>
+    // Configuration fictive (remplace chrome.storage.local hors extension)
+    window.__ACP_CONFIG__ = {
+      platformName: "Démo",
+      grafana: { exploreUrl: "https://grafana.example.test/a/grafana-lokiexplore-app/explore", datasourceUid: "loki-demo" },
+      gitlabHosts: ["gitlab.example.test"],
+      projects: {
+        shop: {
+          repo: "https://github.com/example-org/shop",
+          services: {
+            "": { name: "Boutique", hint: "Site public", icon: "monitor", group: "apps", order: 1 },
+            admin: { name: "Back-office", hint: "Administration", icon: "shield", group: "apps", order: 2 },
+            api: { name: "API", hint: "Backend", icon: "code", group: "api", order: 10 },
+          },
+          workloads: {
+            web: { name: "Boutique", service: "", order: 1 },
+            admin: { name: "Back-office", service: "admin", order: 2 },
+            api: { name: "API", service: "api", order: 10 },
+            worker: { name: "Tâches planifiées", hint: "Traitements en arrière-plan", icon: "clock", order: 20 },
+          },
+        },
+      },
+    };
+  </script>
+  <script src="/ext/content.js"></script>
+</body>
+</html>

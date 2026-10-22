@@ -1,0 +1,495 @@
+/* Argo CD Pro Max — toutes les classes sont préfixées « acp- » */
+
+:root {
+  --acp-font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --acp-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --acp-accent: #4fd1b0;
+  --acp-text: #e8ecf2;
+  --acp-muted: #9aa4b2;
+  --acp-surface: rgba(255, 255, 255, 0.04);
+  --acp-surface-hover: rgba(255, 255, 255, 0.08);
+  --acp-border: rgba(255, 255, 255, 0.09);
+  --acp-border-hover: rgba(79, 209, 176, 0.55);
+  --acp-focus: #ffd166;
+  --acp-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.6);
+  --acp-badge-l: 72%;
+  --acp-badge-bg-l: 55%;
+  --acp-badge-bg-a: 0.16;
+}
+
+/* Thème clair d'ArgoCD : contrastes AA conservés */
+.theme-light {
+  --acp-accent: #0b6b56;
+  --acp-text: #1b2430;
+  --acp-muted: #4f5b69;
+  --acp-surface: rgba(15, 23, 42, 0.035);
+  --acp-surface-hover: rgba(15, 23, 42, 0.07);
+  --acp-border: rgba(15, 23, 42, 0.1);
+  --acp-border-hover: rgba(11, 107, 86, 0.5);
+  --acp-focus: #0b4fd1;
+  --acp-shadow: 0 6px 18px -10px rgba(15, 23, 42, 0.35);
+  --acp-badge-l: 30%;
+  --acp-badge-bg-l: 50%;
+  --acp-badge-bg-a: 0.12;
+}
+
+/* ---------- Accessibilité globale : focus toujours visible ---------- */
+body :focus-visible {
+  outline: 2px solid var(--acp-focus) !important;
+  outline-offset: 2px !important;
+  border-radius: 6px;
+}
+
+.theme-dark .applications-tiles__field-label {
+  color: #b8c1cc;
+}
+
+/* ---------- Épuration ---------- */
+.acp-hidden {
+  display: none !important;
+}
+
+/* ---------- Tuiles ---------- */
+.acp-tile {
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.acp-tile:hover {
+  box-shadow: var(--acp-shadow);
+}
+
+.acp-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-family: var(--acp-font);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.acp-title__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.acp-id {
+  font-family: var(--acp-mono) !important;
+  font-size: 0.72rem !important;
+  font-weight: 400 !important;
+  color: #9aa4b2 !important;
+  opacity: 0.85;
+}
+
+/* Pastille d'environnement */
+.acp-envtag {
+  flex: 0 0 auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: #0d1117;
+  background: #9aa4b2;
+}
+
+.acp-envtag--dev,
+.acp-envtag--recette { background: #7dd3fc; }
+.acp-envtag--staging,
+.acp-envtag--preprod { background: #fbbf24; }
+.acp-envtag--prod { background: #f87171; }
+
+/* ---------- Bloc d'URLs ---------- */
+.acp-urls {
+  margin: 8px 0 12px;
+  font-family: var(--acp-font);
+  font-size: 0.85rem;
+  color: var(--acp-text);
+  cursor: default;
+}
+
+.acp-urls__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.acp-url {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+}
+
+.acp-url__link {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px 5px 6px;
+  border: 1px solid var(--acp-border);
+  border-radius: 10px;
+  background: var(--acp-surface);
+  color: var(--acp-text) !important;
+  text-decoration: none !important;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.acp-url__link:hover {
+  background: var(--acp-surface-hover);
+  border-color: var(--acp-border-hover);
+  transform: translateY(-1px);
+}
+
+/* Badge coloré par service (teinte calculée dans content.js) */
+.acp-url__label {
+  flex: 0 0 auto;
+  min-width: 64px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: hsl(var(--acp-hue, 165) 75% var(--acp-badge-l));
+  background: hsl(var(--acp-hue, 165) 70% var(--acp-badge-bg-l) / var(--acp-badge-bg-a));
+}
+
+.acp-url__host {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--acp-mono);
+  font-size: 0.78rem;
+  color: var(--acp-muted);
+}
+
+.acp-url__link:hover .acp-url__host {
+  color: var(--acp-text);
+}
+
+.acp-icon {
+  flex: 0 0 auto;
+  display: block;
+}
+
+.acp-icon--external {
+  color: var(--acp-muted);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.acp-url__link:hover .acp-icon--external,
+.acp-url__link:focus-visible .acp-icon--external {
+  opacity: 1;
+}
+
+.acp-copy {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  padding: 0;
+  border: 1px solid var(--acp-border);
+  border-radius: 10px;
+  background: var(--acp-surface);
+  color: var(--acp-muted);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.acp-copy:hover {
+  background: var(--acp-surface-hover);
+  color: var(--acp-text);
+}
+
+.acp-copy--done,
+.acp-copy--done:hover {
+  color: var(--acp-accent);
+  border-color: var(--acp-accent);
+}
+
+.acp-more {
+  margin-top: 4px;
+}
+
+.acp-more__summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: var(--acp-muted);
+  font-size: 0.78rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.acp-more__summary::-webkit-details-marker {
+  display: none;
+}
+
+.acp-more__summary::before {
+  content: "›";
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+
+.acp-more[open] > .acp-more__summary::before {
+  transform: rotate(90deg);
+}
+
+.acp-more__summary:hover {
+  color: var(--acp-text);
+  background: var(--acp-surface-hover);
+}
+
+.acp-more > .acp-urls__list {
+  margin-top: 4px;
+}
+
+.acp-empty {
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px dashed var(--acp-border);
+  border-radius: 10px;
+  color: var(--acp-muted);
+  font-size: 0.8rem;
+}
+
+/* ---------- Page détail : chips horizontales ---------- */
+.acp-urls--chips {
+  margin: 0 16px 12px;
+}
+
+.acp-urls--chips .acp-urls__list {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.acp-urls--chips .acp-url {
+  max-width: 100%;
+}
+
+.acp-urls--chips .acp-url__link,
+.acp-urls--chips .acp-copy {
+  border-radius: 999px;
+}
+
+.acp-urls--chips .acp-url__label {
+  min-width: 0;
+  border-radius: 999px;
+}
+
+.acp-urls--chips .acp-url__host {
+  max-width: 360px;
+}
+
+/* ---------- Vue liste (bonus) ---------- */
+.acp-urls--row {
+  margin: 4px 0 8px;
+  padding: 0 10px;
+}
+
+.acp-urls--row .acp-urls__list {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.acp-urls--row .acp-url {
+  max-width: 420px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acp-tile,
+  .acp-url__link,
+  .acp-copy,
+  .acp-icon--external,
+  .acp-more__summary::before {
+    transition: none !important;
+  }
+  .acp-url__link:hover {
+    transform: none;
+  }
+}
+
+/* ---------- Utilitaire lecteur d'écran ---------- */
+.acp-sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Mouvement : une seule courbe et des durées communes */
+:root {
+  --acp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --acp-fast: 160ms;
+  --acp-slow: 260ms;
+}
+
+/* =====================================================================
+ * Habillage de l'interface ArgoCD native (désactivable dans content.js)
+ * ===================================================================== */
+
+/* Sidebar claire, style épuré */
+html.acp-skin-sidebar .sidebar {
+  background: #ffffff !important;
+  border-right: 1px solid #e5e8ef !important;
+  box-shadow: none !important;
+  color: #5f6779 !important;
+}
+
+html.acp-skin-sidebar .sidebar__logo,
+html.acp-skin-sidebar .sidebar__logo-container {
+  background: transparent !important;
+}
+
+html.acp-skin-sidebar .sidebar__logo img {
+  border-radius: 8px;
+  background: linear-gradient(135deg, #7b4dff, #5321e0);
+  padding: 4px;
+}
+
+html.acp-skin-sidebar .sidebar__nav-item {
+  margin: 2px 8px !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: #5f6779 !important;
+  transition: background var(--acp-fast) var(--acp-ease), color var(--acp-fast) var(--acp-ease) !important;
+}
+
+html.acp-skin-sidebar .sidebar__nav-item:hover {
+  background: #f3f4f8 !important;
+  color: #161b26 !important;
+}
+
+html.acp-skin-sidebar .sidebar__nav-item--active,
+html.acp-skin-sidebar .sidebar__nav-item--active:hover {
+  background: #f1ecff !important;
+  color: #5321e0 !important;
+}
+
+html.acp-skin-sidebar .sidebar__nav-item i,
+html.acp-skin-sidebar .sidebar__nav-item svg {
+  color: inherit !important;
+}
+
+html.acp-skin-sidebar .sidebar__version,
+html.acp-skin-sidebar .sidebar__collapse-button {
+  color: #687083 !important;
+}
+
+/* Filtres affichés dans la sidebar (vue ArgoCD) : texte lisible sur fond clair */
+html.acp-skin-sidebar .sidebar .filters-group,
+html.acp-skin-sidebar .sidebar .filters-group__panel,
+html.acp-skin-sidebar .sidebar .filter {
+  background: transparent !important;
+  color: #161b26 !important;
+}
+
+html.acp-skin-sidebar .sidebar input {
+  background: #ffffff !important;
+  border: 1px solid #e5e8ef !important;
+  border-radius: 8px !important;
+  color: #161b26 !important;
+}
+
+/* Boutons ArgoCD : arrondis, transitions et effet d'appui */
+html.acp-skin-buttons .argo-button {
+  border-radius: 8px !important;
+  transition: background-color var(--acp-fast) var(--acp-ease), border-color var(--acp-fast) var(--acp-ease),
+    color var(--acp-fast) var(--acp-ease), box-shadow var(--acp-fast) var(--acp-ease), transform 80ms var(--acp-ease) !important;
+}
+
+html.acp-skin-buttons .argo-button:hover {
+  box-shadow: 0 4px 12px -4px rgba(0, 0, 0, 0.35);
+}
+
+html.acp-skin-buttons .argo-button:active {
+  transform: scale(0.97);
+}
+
+/* Arbre de ressources (page détail) : blocs en cartes claires.
+ * On ne touche ni à la taille ni à la position des nœuds (calculées par ArgoCD pour tracer les liens). */
+html.acp-skin-tree .application-resource-tree__node {
+  border: 1px solid #e2e6ee !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 1px 3px rgba(16, 24, 40, 0.06) !important;
+  transition: box-shadow var(--acp-fast) var(--acp-ease), border-color var(--acp-fast) var(--acp-ease),
+    transform var(--acp-fast) var(--acp-ease) !important;
+}
+
+html.acp-skin-tree .application-resource-tree__node:hover {
+  border-color: #c9b8ff !important;
+  box-shadow: 0 10px 24px -10px rgba(100, 45, 255, 0.3) !important;
+  transform: translateY(-1px);
+}
+
+html.acp-skin-tree .application-resource-tree__node--selected,
+html.acp-skin-tree .application-resource-tree__node.active {
+  border-color: #642dff !important;
+  box-shadow: 0 0 0 3px rgba(100, 45, 255, 0.16) !important;
+}
+
+html.acp-skin-tree .application-resource-tree__node-kind-icon {
+  border-radius: 10px !important;
+  background: #f3efff !important;
+  color: #5321e0 !important;
+}
+
+html.acp-skin-tree .application-resource-tree__node-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+  color: #1c2230 !important;
+}
+
+html.acp-skin-tree .application-resource-tree__node-kind {
+  color: #69728a !important;
+  font-weight: 500;
+}
+
+html.acp-skin-tree [class*="application-resource-tree__node-label"] {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #f1f3f7 !important;
+  color: #4b5568 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.acp-skin-sidebar .sidebar__nav-item,
+  html.acp-skin-buttons .argo-button,
+  html.acp-skin-tree .application-resource-tree__node {
+    transition: none !important;
+  }
+  html.acp-skin-buttons .argo-button:active,
+  html.acp-skin-tree .application-resource-tree__node:hover {
+    transform: none !important;
+  }
+}

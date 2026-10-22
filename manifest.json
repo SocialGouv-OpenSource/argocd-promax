@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Argo CD Pro Max",
+  "version": "4.0.0",
+  "description": "Console de supervision claire et simple pour Argo CD : environnements lisibles, accès rapide aux URLs, logs Grafana, liens Git.",
+  "permissions": ["storage", "scripting", "declarativeNetRequest"],
+  "optional_host_permissions": ["https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "action": { "default_title": "Configurer Argo CD Pro Max" }
+}

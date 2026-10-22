@@ -1,0 +1,12 @@
+# Configuration privée : ne jamais versionner
+*.local.json
+config*.json
+!manifest.json
+
+# Divers
+.DS_Store
+__pycache__/
+*.zip
+
+# Généré par Chrome au chargement de l'extension (règles DNR indexées)
+_metadata/
